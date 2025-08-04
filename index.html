@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hostel Advance Payment System</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    function clearData() {
+      if (confirm("Are you sure you want to delete all records?")) {
+        localStorage.removeItem("students");
+        alert("All records have been deleted.");
+      }
+    }
+
+    function showSummary() {
+      const records = JSON.parse(localStorage.getItem("students")) || [];
+      const total = records.length;
+      const amount = records.reduce((sum, s) => sum + Number(s.amount || 0), 0);
+      alert(`📊 Total Students: ${total}\n💰 Total Amount Paid: ₹${amount}`);
+    }
+  </script>
+</head>
+<body>
+  <h1>🏠 Hostel Advance Payment Management</h1>
+  <nav>
+    <a href="add.html">➕ Add Student Payment</a> |
+    <a href="view.html">📄 View All Records</a>
+  </nav>
+  <hr>
+  <section>
+    <h3>📋 Summary & Options</h3>
+    <button onclick="showSummary()">🔍 View Summary</button>
+    <button onclick="clearData()">🗑 Clear All Data</button>
+  </section>
+  <hr>
+  <section>
+    <h3>ℹ️ About This System</h3>
+    <p>This system allows hostel staff to record, manage, and track advance payments made by students.</p>
+    <ul>
+      <li>✅ Add and view detailed student payment records</li>
+      <li>✅ Store data in browser using localStorage</li>
+      <li>✅ Summary and deletion tools for management</li>
+    </ul>
+  </section>
+</body>
+</html>
